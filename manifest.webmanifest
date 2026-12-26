@@ -1,0 +1,16 @@
+{
+  "name": "AUTO CLICKER PRO",
+  "short_name": "Auto Clicker",
+  "description": "In-page auto tap workspace and iPhone Switch Control guide.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090b10",
+  "theme_color": "#090b10",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

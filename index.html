@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="AUTO CLICKER PRO - أداة نقر تلقائي داخل صفحات الويب مع إعدادات متقدمة ودليل iPhone.">
+  <title>AUTO CLICKER PRO</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">\n  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Auto Clicker Pro">
+      <span class="brand-mark">A</span><span>AUTO CLICKER <b>PRO</b></span>
+    </a>
+    <div class="top-actions">
+      <button id="langBtn" class="icon-btn" aria-label="Change language">EN</button>
+      <button id="themeBtn" class="icon-btn" aria-label="Change theme">☼</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="live-dot"></span><span data-i18n="eyebrow">أداة النقر الذكية</span></div>
+      <h1>AUTO CLICKER <span>PRO</span></h1>
+      <p data-i18n="heroText">تحكّم في النقرات المتكررة داخل مساحة العمل، واضبط السرعة وعدد النقرات بسهولة.</p>
+      <div class="hero-tags"><span>● PWA</span><span>● iPhone Ready</span><span>● Offline</span></div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card"><span data-i18n="clicks">النقرات المنفذة</span><strong id="clickCount">0</strong></article>
+      <article class="stat-card"><span data-i18n="targets">نقاط النقر</span><strong id="targetCount">0</strong></article>
+      <article class="stat-card"><span data-i18n="status">الحالة</span><strong id="statusText" class="status-idle" data-i18n="stopped">متوقف</strong></article>
+    </section>
+
+    <section class="workspace-card">
+      <div class="section-head">
+        <div><span class="section-kicker" data-i18n="workspaceKicker">مساحة العمل</span><h2 data-i18n="workspaceTitle">حدّد نقاط النقر</h2></div>
+        <button id="clearTargets" class="text-btn" data-i18n="clear">مسح النقاط</button>
+      </div>
+      <p class="muted" data-i18n="workspaceHint">اضغط داخل المساحة لإضافة نقطة. هذه النقرات التجريبية تعمل داخل صفحة الموقع فقط.</p>
+      <div id="playArea" class="play-area" role="application" aria-label="Click workspace">
+        <div class="area-grid"></div>
+        <div class="area-placeholder" id="areaPlaceholder"><span class="crosshair">＋</span><b data-i18n="tapToAdd">اضغط هنا لإضافة نقطة</b><small data-i18n="tapHint">يمكنك إضافة أكثر من نقطة</small></div>
+        <div class="area-label" data-i18n="preview">معاينة مساحة النقر</div>
+      </div>
+      <div class="target-list-wrap">
+        <div class="mini-heading" data-i18n="targetList">النقاط المضافة</div>
+        <div id="targetList" class="target-list"><span class="empty" data-i18n="noTargets">لم تتم إضافة نقاط بعد</span></div>
+      </div>
+    </section>
+
+    <section class="settings-card">
+      <div class="section-head"><div><span class="section-kicker" data-i18n="settingsKicker">التحكم</span><h2 data-i18n="settingsTitle">إعدادات النقر</h2></div><span class="settings-icon">⚙</span></div>
+      <div class="settings-grid">
+        <label class="field"><span data-i18n="interval">الفاصل بين النقرات (مللي ثانية)</span><div class="input-wrap"><input id="interval" type="number" min="50" max="60000" step="50" value="500"><span>ms</span></div><small data-i18n="intervalHint">كلما قل الرقم زادت السرعة</small></label>
+        <label class="field"><span data-i18n="repeat">عدد مرات التكرار</span><div class="input-wrap"><input id="repeat" type="number" min="0" max="100000" value="0"><span data-i18n="unlimited">0 = مستمر</span></div><small data-i18n="repeatHint">اتركها 0 للتشغيل المستمر</small></label>
+      </div>
+      <div class="control-row">
+        <button id="startBtn" class="primary-btn"><span>▶</span><span data-i18n="start">ابدأ النقر</span></button>
+        <button id="stopBtn" class="stop-btn" disabled><span>■</span><span data-i18n="stop">إيقاف</span></button>
+        <button id="resetBtn" class="reset-btn"><span>↻</span><span data-i18n="reset">إعادة ضبط</span></button>
+      </div>
+      <p id="runMessage" class="run-message" aria-live="polite" data-i18n="ready">جاهز للتشغيل. أضف نقطة واحدة على الأقل.</p>
+    </section>
+
+    <section class="guide-card">
+      <div class="guide-icon">⌘</div>
+      <div class="guide-content">
+        <span class="section-kicker" data-i18n="iphoneKicker">دليل iPhone</span>
+        <h2 data-i18n="iphoneTitle">استخدام ميزات iOS للتحكم خارج الموقع</h2>
+        <p data-i18n="iphoneText">لا يستطيع موقع ويب النقر داخل الألعاب أو التطبيقات الأخرى. يمكنك تجربة ميزة Switch Control المدمجة في iOS لإعداد مفاتيح ووصفات تحكم وفق إمكانيات الجهاز.</p>
+        <ol>
+          <li data-i18n="step1">افتح الإعدادات على iPhone.</li>
+          <li data-i18n="step2">انتقل إلى تسهيلات الاستخدام ثم التحكم بالتبديل (Switch Control).</li>
+          <li data-i18n="step3">راجع خيارات التبديلات والوصفات، وجرّبها بحذر داخل التطبيق المطلوب.</li>
+        </ol>
+        <a class="apple-link" href="https://support.apple.com/guide/iphone/use-switch-control-iphc9d3b0e" target="_blank" rel="noopener noreferrer" data-i18n="appleGuide">دليل Apple الرسمي ↗</a>
+      </div>
+    </section>
+
+    <footer><span>© <span id="year"></span> AUTO CLICKER PRO</span><span data-i18n="footerNote">أداة ويب تجريبية — النقر داخل مساحة الموقع فقط</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
